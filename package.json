@@ -16,13 +16,13 @@
   ],
   "license": "MIT",
   "author": "Masafumi Higashi <m.higashi@neoai.jp>",
-  "homepage": "https://github.com/higashi-masafumi/odpt-sdk-ts#readme",
+  "homepage": "https://github.com/Higashi-Masafumi/odpt-sdk-ts#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/higashi-masafumi/odpt-sdk-ts.git"
+    "url": "git+https://github.com/Higashi-Masafumi/odpt-sdk-ts.git"
   },
   "bugs": {
-    "url": "https://github.com/higashi-masafumi/odpt-sdk-ts/issues"
+    "url": "https://github.com/Higashi-Masafumi/odpt-sdk-ts/issues"
   },
   "type": "module",
   "main": "./dist/index.cjs",
