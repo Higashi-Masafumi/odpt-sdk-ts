@@ -1,0 +1,81 @@
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+
+categories:
+  - title: "🚀 Features"
+    labels:
+      - "feature"
+      - "enhancement"
+  - title: "🐛 Bug Fixes"
+    labels:
+      - "fix"
+      - "bug"
+  - title: "🧰 Maintenance"
+    labels:
+      - "chore"
+      - "refactor"
+  - title: "📝 Documentation"
+    labels:
+      - "documentation"
+  - title: "⬆️ Dependencies"
+    labels:
+      - "dependencies"
+
+change-template: "- $TITLE (#$NUMBER) @$AUTHOR"
+change-title-escapes: '\<*_&' # avoid @mentions / markdown injection from PR titles
+
+# Bump rule from labels. Defaults to a patch bump when nothing matches.
+version-resolver:
+  major:
+    labels:
+      - "major"
+      - "breaking"
+  minor:
+    labels:
+      - "minor"
+      - "feature"
+      - "enhancement"
+  patch:
+    labels:
+      - "patch"
+      - "fix"
+      - "bug"
+      - "chore"
+      - "refactor"
+      - "documentation"
+      - "dependencies"
+  default: patch
+
+# Automatically label PRs from their (Conventional Commit) titles so the
+# categories and version bump above resolve without any manual labelling.
+autolabeler:
+  - label: "feature"
+    title:
+      - '/^feat(\(.+\))?!?:/i'
+  - label: "fix"
+    title:
+      - '/^fix(\(.+\))?!?:/i'
+  - label: "documentation"
+    title:
+      - '/^docs(\(.+\))?!?:/i'
+  - label: "chore"
+    title:
+      - '/^chore(\(.+\))?!?:/i'
+  - label: "refactor"
+    title:
+      - '/^refactor(\(.+\))?!?:/i'
+  - label: "dependencies"
+    title:
+      - '/^(deps|build\(deps\)):/i'
+    branch:
+      - '/^dependabot\//'
+  - label: "breaking"
+    title:
+      - "/!:/" # e.g. "feat!: ..." or "fix(scope)!: ..."
+
+template: |
+  ## What's Changed
+
+  $CHANGES
+
+  **Full Changelog**: https://github.com/higashi-masafumi/odpt-sdk-ts/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION
