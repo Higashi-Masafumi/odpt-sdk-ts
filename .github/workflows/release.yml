@@ -24,6 +24,13 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # The published version is taken from the release tag (e.g. v1.2.3 -> 1.2.3),
+      # so package.json never has to be bumped by hand — Release Drafter's tag wins.
+      - name: Sync package.json version to release tag
+        run: npm version "${TAG#v}" --no-git-tag-version --allow-same-version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+
       - run: pnpm run lint && pnpm run typecheck && pnpm run test:unit
 
       - run: pnpm run build
